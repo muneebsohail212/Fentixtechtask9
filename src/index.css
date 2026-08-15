@@ -1,0 +1,47 @@
+:root {
+  --paper: #101d34;
+  --paper-raised: #16274a;
+  --paper-raised-hover: #1b2e56;
+  --rule: rgba(212, 162, 78, 0.16);
+  --rule-strong: rgba(212, 162, 78, 0.32);
+  --ink: #f2ecdd;
+  --ink-dim: #9aa7c2;
+  --ink-faint: #6b7796;
+  --accent: #d4a24e;
+  --accent-soft: rgba(212, 162, 78, 0.14);
+  --done: #86b08a;
+  --danger: #e2665a;
+  --danger-soft: rgba(226, 102, 90, 0.12);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  background-image: radial-gradient(circle at 15% 0%, rgba(212, 162, 78, 0.06), transparent 45%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}

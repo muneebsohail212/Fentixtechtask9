@@ -1,0 +1,372 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 56px 20px 80px;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 40px 36px 28px;
+  position: relative;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* ledger margin rule — the signature element */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 74px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.sheet-head {
+  padding-left: 40px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.sheet-head h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 40px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 14.5px;
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* --- form --- */
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 40px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.form-mark {
+  color: var(--accent);
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.task-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 8px 2px;
+  transition: border-color 0.15s ease;
+}
+
+.task-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.task-input:focus {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+
+.task-input--error {
+  border-bottom-color: var(--danger);
+}
+
+.form-error {
+  position: absolute;
+  left: 40px;
+  bottom: -20px;
+  font-size: 12px;
+  color: var(--danger);
+  font-family: var(--font-mono);
+}
+
+.btn-add {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.btn-add:hover {
+  background: rgba(212, 162, 78, 0.24);
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+/* --- filter bar --- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 40px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.filter-tab:hover {
+  color: var(--ink);
+}
+
+.filter-tab--active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-clear:hover {
+  color: var(--danger);
+}
+
+/* --- list --- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px 12px 0;
+  padding-left: 40px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.task-row:last-child {
+  border-bottom: none;
+}
+
+.checkmark {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.checkmark-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.checkmark-ring {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.6;
+  transition: stroke 0.2s ease;
+}
+
+.checkmark:hover .checkmark-ring {
+  stroke: var(--accent);
+}
+
+.checkmark-tick {
+  fill: none;
+  stroke: var(--done);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.28s ease;
+}
+
+.checkmark--done .checkmark-tick {
+  stroke-dashoffset: 0;
+}
+
+.checkmark--done .checkmark-ring {
+  stroke: var(--done);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.4;
+  cursor: text;
+  word-break: break-word;
+}
+
+.task-row--done .task-text {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--done);
+  text-decoration-thickness: 1.4px;
+}
+
+.task-edit-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--accent);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 2px 0;
+}
+
+.task-edit-input:focus {
+  outline: none;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.task-row:hover .btn-delete,
+.btn-delete:focus-visible {
+  opacity: 1;
+}
+
+.btn-delete:hover {
+  color: var(--danger);
+}
+
+/* --- empty state --- */
+.empty-state {
+  padding: 36px 8px 20px 40px;
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-dim);
+  margin: 0 0 4px;
+}
+
+.empty-sub {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+/* --- footer --- */
+.sheet-foot {
+  padding-left: 40px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+}
+
+.sheet-foot span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.03em;
+}
+
+/* --- responsive --- */
+@media (max-width: 480px) {
+  .sheet {
+    padding: 32px 20px 24px;
+  }
+  .sheet::before {
+    left: 44px;
+  }
+  .sheet-head,
+  .task-form,
+  .filter-bar,
+  .empty-state,
+  .sheet-foot {
+    padding-left: 20px;
+  }
+  .task-row {
+    padding-left: 20px;
+  }
+  .sheet-head h1 {
+    font-size: 32px;
+  }
+  .form-error {
+    left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
